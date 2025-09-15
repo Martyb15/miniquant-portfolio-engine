@@ -1,0 +1,64 @@
+# --- scaffold for miniquant-portfolio-engine ---
+set -e
+
+# folders
+mkdir -p \
+  src/miniquant/{alpha,risk,costs,portfolio,execution,data,backtest,utils} \
+  configs \
+  tests/{alpha,risk,costs,portfolio,execution} \
+  notebooks \
+  scripts \
+  .github/workflows
+
+# basic git keeps
+for d in src/miniquant/{alpha,risk,costs,portfolio,execution,data,backtest,utils} tests/{alpha,risk,costs,portfolio,execution} notebooks; do
+  touch "$d/.gitkeep"
+done
+
+# ---------------- root files ----------------
+cat > .gitignore << 'EOF'
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.env
+.venv
+venv/
+.envrc
+dist/
+build/
+*.egg-info/
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_swap
+
+# OS
+.DS_Store
+Thumbs.db
+EOF
+
+cat > README.md << 'EOF'
+# miniquant-portfolio-engine
+
+A tiny, educational portfolio engine that follows the classic quant flow:
+
+**alpha → risk → transaction costs → portfolio construction → execution**
+
+## Quickstart
+
+```bash
+# (optional) create and activate a venv
+python -m venv .venv && source .venv/Scripts/activate  # Git Bash on Windows
+# or: source .venv/bin/activate (WSL/Mac/Linux)
+
+pip install -r requirements.txt
+
+# run a toy optimization (stub)
+python -m miniquant.scripts.run_optimize --config ./configs/example.yaml
